@@ -1,7 +1,7 @@
 services:
 
   homeassistant:
-    image: ghcr.io/home-assistant/home-assistant:2026.10.4
+    image: ghcr.io/home-assistant/home-assistant:2026.11.2
     container_name: homeassistant
     restart: unless-stopped
 
@@ -11,7 +11,8 @@ services:
     volumes:
       - ../../runtime/homeassistant:/config
       - /etc/localtime:/etc/localtime:ro
-
+      - /srv/media/tlapse:/media/tlapse:ro
+      
     networks:
       - mqtt-net
 
